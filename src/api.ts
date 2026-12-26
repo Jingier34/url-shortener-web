@@ -7,6 +7,11 @@ export interface Link {
   expires_at: string | null;
 }
 
+export interface LinkStats extends Link {
+  // Click counts keyed by date (YYYY-MM-DD)
+  daily_clicks: Record<string, number>;
+}
+
 export interface CreatedLink {
   short_code: string;
   short_url: string;
@@ -54,6 +59,10 @@ export function fetchLinks(): Promise<Link[]> {
   return request<Link[]>("/links");
 }
 
+export function fetchStats(code: string): Promise<LinkStats> {
+  return request<LinkStats>(`/stats/${encodeURIComponent(code)}`);
+}
+
 export function createLink(input: CreateLinkInput): Promise<CreatedLink> {
   const body: Record<string, string | number> = { url: input.url };
   if (input.customCode) {
@@ -67,4 +76,8 @@ export function createLink(input: CreateLinkInput): Promise<CreatedLink> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+}
+
+export async function deleteLink(code: string): Promise<void> {
+  await request<{ message: string }>(`/${encodeURIComponent(code)}`, { method: "DELETE" });
 }

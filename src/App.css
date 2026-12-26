@@ -18,7 +18,7 @@
   font-size: 14px;
 }
 
-.create-form button {
+button {
   cursor: pointer;
 }
 
@@ -34,11 +34,76 @@ td {
   text-align: left;
 }
 
-td.url {
+tr.selected {
+  background: #f1f8e9;
+}
+
+td.url,
+.stats-panel .url {
   max-width: 400px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+td.actions {
+  white-space: nowrap;
+}
+
+td.actions button {
+  margin-right: 6px;
+  padding: 4px 10px;
+}
+
+button.danger {
+  color: #c62828;
+}
+
+.stats-panel {
+  margin-top: 32px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.chart {
+  margin-top: 12px;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.chart-label {
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.chart-track {
+  flex: 1;
+  height: 14px;
+  background: #e0e0e0;
+  border-radius: 3px;
+}
+
+.chart-bar {
+  height: 100%;
+  background: #4caf50;
+  border-radius: 3px;
+}
+
+.chart-count {
+  width: 30px;
+  text-align: right;
+}
+
+.note {
+  font-size: 13px;
+  color: #666;
 }
 
 .success {
