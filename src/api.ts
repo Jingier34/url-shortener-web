@@ -24,9 +24,10 @@ export interface CreateLinkInput {
   expiresInDays?: number;
 }
 
-const API_BASE = "/api";
-// Short links redirect through the backend directly, not through the frontend proxy
-export const SHORT_LINK_BASE = "http://127.0.0.1:8000";
+// "/api" goes through the Vite development proxy; set VITE_API_BASE to call a deployed backend directly
+const API_BASE = import.meta.env.VITE_API_BASE ?? "/api";
+// Short links redirect through the backend directly, not through the frontend
+export const SHORT_LINK_BASE = import.meta.env.VITE_SHORT_LINK_BASE ?? "http://127.0.0.1:8000";
 
 // An error that carries the message the backend returned in its "detail" field
 export class ApiError extends Error {
